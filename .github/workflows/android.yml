@@ -1,4 +1,3 @@
-
 name: Build Gold Multi-Scalper APK
 
 'on': [push, workflow_dispatch]
@@ -10,6 +9,21 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Extract project ZIP
+        run: unzip -o Gold_Multi_Scalper_V2_Starter.zip -d .
+
+      - name: Find Flutter project
+        run: |
+          PUBSPEC=$(find . -type f -name pubspec.yaml -not -path './.git/*' -print -quit)
+          if [ -z "$PUBSPEC" ]; then
+            echo "Flutter pubspec.yaml was not found"
+            find . -maxdepth 4 -type f
+            exit 1
+          fi
+          APP_DIR=$(dirname "$PUBSPEC")
+          echo "Flutter project found at: $APP_DIR"
+          echo "APP_DIR=$APP_DIR" >> "$GITHUB_ENV"
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -23,19 +37,20 @@ jobs:
           channel: stable
 
       - name: Create Android project
-        working-directory: Gold_Multi_Scalper_V2_Starter/flutter_app
+        working-directory: ${{ env.APP_DIR }}
         run: flutter create --platforms=android --org com.goldmultiscalper .
 
       - name: Install dependencies
-        working-directory: Gold_Multi_Scalper_V2_Starter/flutter_app
+        working-directory: ${{ env.APP_DIR }}
         run: flutter pub get
 
       - name: Build APK
-        working-directory: Gold_Multi_Scalper_V2_Starter/flutter_app
+        working-directory: ${{ env.APP_DIR }}
         run: flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Gold-Multi-Scalper-APK
-          path: Gold_Multi_Scalper_V2_Starter/flutter_app/build/app/outputs/flutter-apk/app-release.apk
+          path: ${{ env.APP_DIR }}/build/app/outputs/flutter-apk/app-release.apk
+          
