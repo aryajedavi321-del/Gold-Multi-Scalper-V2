@@ -11,12 +11,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract project ZIP
-        run: |
-          unzip -o Gold_Multi_Scalper_V2_Starter.zip -d .
-          ls -la
-          ls -la flutter_app
-
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -29,20 +23,19 @@ jobs:
           channel: stable
 
       - name: Create Android project
-        working-directory: flutter_app
+        working-directory: Gold_Multi_Scalper_V2_Starter/flutter_app
         run: flutter create --platforms=android --org com.goldmultiscalper .
 
       - name: Install dependencies
-        working-directory: flutter_app
+        working-directory: Gold_Multi_Scalper_V2_Starter/flutter_app
         run: flutter pub get
 
       - name: Build APK
-        working-directory: flutter_app
+        working-directory: Gold_Multi_Scalper_V2_Starter/flutter_app
         run: flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Gold-Multi-Scalper-APK
-          path: flutter_app/build/app/outputs/flutter-apk/app-release.apk
-          
+          path: Gold_Multi_Scalper_V2_Starter/flutter_app/build/app/outputs/flutter-apk/app-release.apk
