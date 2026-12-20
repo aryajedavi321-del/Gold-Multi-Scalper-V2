@@ -45,3 +45,4 @@ jobs:
         with:
           name: Gold-Multi-Scalper-APK
           path: flutter_app/build/app/outputs/flutter-apk/app-release.apk
+          
