@@ -11,6 +11,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Extract project ZIP
+        run: |
+          unzip -o Gold_Multi_Scalper_V2_Starter.zip -d .
+          ls -la
+          ls -la flutter_app
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -39,4 +45,3 @@ jobs:
         with:
           name: Gold-Multi-Scalper-APK
           path: flutter_app/build/app/outputs/flutter-apk/app-release.apk
-          
